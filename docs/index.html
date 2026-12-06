@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Install Hungarize Beta</title>
-<meta name="description" content="Download the Hungarize beta for Mac and install it in five easy steps.">
+<meta name="description" content="Download the Hungarize beta for Mac or Windows and install it in five easy steps.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
 <style>
 /* Layout: one calm column; a welcome with the download, then the five steps, each a short text beside a small
-   picture of exactly what the student will see on their Mac (a picture under the text on a phone). */
+   picture of exactly what the student will see on their Mac or PC (a picture under the text on a phone). */
 :root {
   --bg: #FFF7F1;          /* Hungarize cream */
   --surface: #FFFFFF;
@@ -151,158 +151,487 @@ ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
 .after li strong { color: var(--ink); font-weight: 600; }
 .foot { text-align: center; color: var(--muted); font-size: 14px; }
 
+
+/* Mac / Windows switch: one big segmented control at the top; the page shows the visitor's own system first. */
+.switch-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 32px; }
+.switch-label { font-size: 13.5px; color: var(--muted); }
+.switch { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line); }
+.switch button { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 150px; padding: 13px 26px; border-radius: 999px; background: transparent; color: var(--muted);
+  font: 600 17px/1 var(--font-body); transition: background .15s ease, color .15s ease, box-shadow .15s ease; }
+.switch button svg { width: 20px; height: 20px; flex: none; }
+.switch button:hover { color: var(--ink); }
+.switch button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 2px 10px rgba(43, 58, 65, 0.14); }
+.switch button[aria-selected="true"] svg { color: var(--accent); }
+.os { display: flex; flex-direction: column; gap: 56px; }
+.os[hidden], .switch-wrap[hidden] { display: none; }
+.os .hero { padding-top: 8px; }
+
+/* Windows: the download's states (filled in from GitHub's list of releases) */
+.download[aria-disabled="true"] { background: var(--line); color: var(--muted); box-shadow: none; pointer-events: none; }
+.alt { font-size: 14px; color: var(--muted); }
+.soon { max-width: 34em; font-size: 15px; background: var(--accent-soft); color: var(--ink); border-radius: 14px; padding: 12px 18px; }
+.soon[hidden], .alt[hidden] { display: none; }
+
+/* Little pictures of Windows 11 */
+.win { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+.flyout { width: 100%; max-width: 290px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.flyout .title { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
+.flyout .title span { letter-spacing: 2px; color: var(--muted); font-weight: 700; }
+.file { display: flex; gap: 10px; align-items: flex-start; }
+.file img { width: 30px; height: 30px; flex: none; }
+.file div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.file b { font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+.file small { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.file .link { font-size: 12px; color: #0067C0; font-weight: 600; }
+.file .dots { margin-left: auto; flex: none; font-weight: 700; letter-spacing: 1px; color: var(--muted); padding: 0 6px; border-radius: 4px; }
+.menu { align-self: flex-end; width: 165px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 4px; display: flex; flex-direction: column; margin-top: -4px; }
+.menu span { font-size: 12px; padding: 5px 10px; border-radius: 4px; }
+.wbtn { display: inline-block; text-align: center; font-size: 12px; padding: 5px 14px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); }
+.smart { width: 100%; max-width: 290px; background: #1E5BB0; color: #fff; box-shadow: var(--shadow); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; border-radius: 4px; }
+.smart b { font-size: 17px; font-weight: 400; }
+.smart small { font-size: 11.5px; line-height: 1.4; opacity: 0.92; }
+.smart .more { font-size: 11.5px; text-decoration: underline; width: max-content; }
+.smart dl { margin: 2px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 11.5px; }
+.smart dt { opacity: 0.8; } .smart dd { margin: 0; overflow-wrap: anywhere; }
+.smart .btns { flex-direction: row; justify-content: flex-end; margin-top: 10px; gap: 6px; }
+.smart .sbtn { font-size: 12px; padding: 5px 12px; border: 1.5px solid rgba(255, 255, 255, 0.85); }
+.hit { outline: 2.5px solid var(--accent); outline-offset: 2px; position: relative; }
+.hit::after { content: ""; position: absolute; right: -10px; bottom: -14px; width: 18px; height: 22px;
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22'%3E%3Cpath d='M2 1v17l4.4-4.1 3 6.8 3-1.3-3-6.6H16z' fill='%23111' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.smart .hit { outline-color: #FFB38F; }
+.installing { width: 100%; max-width: 250px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.installing img { width: 64px; height: 64px; }
+.installing .bar { width: 100%; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.installing .bar i { display: block; width: 62%; height: 100%; background: var(--accent); border-radius: 2px; }
+.installing small { font-size: 11.5px; color: var(--muted); }
+
+/* On a phone: Hungarize is a computer app */
+.phone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding-top: 64px; }
+.phone .icons { display: flex; gap: 14px; align-items: center; }
+.phone .icons img { width: 76px; height: 76px; filter: drop-shadow(0 8px 18px rgba(43, 58, 65, 0.18)); }
+.phone h1 { font-size: clamp(26px, 7vw, 36px); font-weight: 600; }
+.phone .url { font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; overflow-wrap: anywhere; }
+.phone .share { appearance: none; border: 0; cursor: pointer; font: 600 17px/1 var(--font-body); background: var(--accent); color: var(--on-accent);
+  padding: 15px 28px; border-radius: 999px; box-shadow: 0 8px 22px rgba(228, 127, 83, 0.35); }
+.phone .anyway { font-size: 14.5px; color: var(--muted); }
+.phone .anyway button { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--accent-strong); text-decoration: underline; cursor: pointer; }
+.switch-wrap { margin-bottom: -28px; }
 @media (max-width: 720px) {
   .notes { grid-template-columns: minmax(0, 1fr); }
   .step { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px; }
   .hero { padding-top: 36px; }
   .wrap { gap: 40px; }
+  .switch button { min-width: 0; padding: 12px 20px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .download { transition: none; } .download:hover { transform: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <img class="icon" src="icon.png" alt="The Hungarize app icon">
+  <nav class="switch-wrap" id="switch" aria-label="Choose your computer">
+    <span class="switch-label">Choose your computer</span>
+    <div class="switch" id="switch-buttons" role="tablist">
+      <button type="button" role="tab" id="tab-mac" aria-controls="mac" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.9C6.9 7.3 5.4 8.2 4.6 9.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1-2.8-4.1zM14.1 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+        Mac
+      </button>
+      <button type="button" role="tab" id="tab-windows" aria-controls="windows" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+        Windows
+      </button>
+    </div>
+  </nav>
+
+  <main class="os" id="mac" role="tabpanel" aria-labelledby="tab-mac">
+    <header class="hero">
+      <img class="icon" src="icon.png" alt="The Hungarize app icon">
+      <span class="beta">Beta</span>
+      <h1>Install Hungarize on your Mac</h1>
+      <p class="lede">Thank you for testing Hungarize! Installing takes about two minutes. Follow the five steps below, and you'll be studying in no time.</p>
+      <a class="download" href="https://github.com/hungarize/hungarize-app/releases/latest/download/Hungarize.dmg" rel="noopener">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download Hungarize
+      </a>
+      <p class="meta">Free for beta testers · about 8 MB · for Macs with macOS 13 Ventura or newer</p>
+    </header>
+  
+    <section class="notes" aria-label="Before you start">
+      <div class="note">
+        <span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5 8 14l7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div>
+          <h2>You only do this once</h2>
+          <p>After the first time, Hungarize opens like any other app. New versions install themselves, so you never have to repeat these steps.</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 4 5v4.5c0 3.8 2.6 6.9 6 8 3.4-1.1 6-4.2 6-8V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <div>
+          <h2>Why macOS asks first</h2>
+          <p>Hungarize is still in beta, so Apple hasn't reviewed it yet. Until then, macOS asks you to confirm that you trust it. That's the extra security step, and it's completely normal.</p>
+        </div>
+      </div>
+    </section>
+  
+    <section class="steps-wrap" aria-labelledby="steps-title">
+      <div class="steps-head">
+        <h2 id="steps-title">Step by step</h2>
+        <p>The pictures show what you'll see on your Mac. Click the orange-circled button in each one.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-text">
+            <span class="num">1</span>
+            <h3>Download and open the file</h3>
+            <p>Click <strong>Download Hungarize</strong> at the top of this page. When it's done, open <strong>Hungarize.dmg</strong> from your <strong>Downloads</strong> folder (double-click it). A small Hungarize window opens.</p>
+          </div>
+          <div class="picture mac" aria-hidden="true">
+            <div class="window">
+              <div class="bar"><i></i><i></i><i></i><em>Downloads</em></div>
+              <div class="drag" style="justify-content:center">
+                <figure><img src="icon.png" alt=""><span>Hungarize.dmg</span></figure>
+              </div>
+            </div>
+          </div>
+        </li>
+  
+        <li class="step">
+          <div class="step-text">
+            <span class="num">2</span>
+            <h3>Drag Hungarize into Applications</h3>
+            <p>In that window, drag the <strong>Hungarize</strong> icon onto the <strong>Applications</strong> folder, just like the arrow shows. That copies the app to your Mac.</p>
+          </div>
+          <div class="picture mac" aria-hidden="true">
+            <div class="window">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <div class="drag">
+                <figure><img src="icon.png" alt=""><span>Hungarize</span></figure>
+                <span class="arrow"></span>
+                <figure><span class="folder"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Applications</span></figure>
+              </div>
+            </div>
+          </div>
+        </li>
+  
+        <li class="step">
+          <div class="step-text">
+            <span class="num">3</span>
+            <h3>Open Hungarize, then click Done</h3>
+            <p>Open your <strong>Applications</strong> folder and double-click <strong>Hungarize</strong>. The first time, macOS says it couldn't check the app. That's expected for a beta app: click <strong>Done</strong> and go on to step 4.</p>
+            <p class="tip">Don't click Move to Bin. Nothing is wrong with the app, macOS just needs your OK first.</p>
+          </div>
+          <div class="picture mac" aria-hidden="true">
+            <div class="dialog">
+              <div class="warn"><img src="icon.png" alt=""><span>⚠️</span></div>
+              <b>“Hungarize” Not Opened</b>
+              <small>Apple could not verify “Hungarize” is free of malware that may harm your Mac or compromise your privacy.</small>
+              <div class="btns row">
+                <span class="btn hit">Done</span>
+                <span class="btn blue">Move to Bin</span>
+              </div>
+            </div>
+          </div>
+        </li>
+  
+        <li class="step">
+          <div class="step-text">
+            <span class="num">4</span>
+            <h3>Allow it in System Settings</h3>
+            <p>Open <strong>System Settings</strong> (click the Apple logo in the top-left corner of your screen), click <strong>Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>. Next to “Hungarize was blocked”, click <strong>Open Anyway</strong>, then enter your Mac's password (or use Touch ID).</p>
+            <p class="tip">Shortcut: the Hungarize window from step 1 has an <strong>Open Settings</strong> icon. Double-click it to go straight there.</p>
+          </div>
+          <div class="picture mac" aria-hidden="true">
+            <div class="settings">
+              <span class="path">System Settings › Privacy &amp; Security</span>
+              <b>Security</b>
+              <div class="row">
+                <small>“Hungarize” was blocked to protect your Mac.</small>
+                <span class="btn hit">Open Anyway</span>
+              </div>
+              <div class="password">Password <span>••••••••</span></div>
+            </div>
+          </div>
+        </li>
+  
+        <li class="step">
+          <div class="step-text">
+            <span class="num">5</span>
+            <h3>Confirm one last time</h3>
+            <p>macOS asks once more whether to open Hungarize. Click <strong>Open Anyway</strong>. That's it! Hungarize opens, and from now on it starts like any other app.</p>
+          </div>
+          <div class="picture mac" aria-hidden="true">
+            <div class="dialog">
+              <div class="warn"><img src="icon.png" alt=""><span>⚠️</span></div>
+              <b>Open “Hungarize”?</b>
+              <div class="btns">
+                <span class="btn blue">Move to Bin</span>
+                <span class="btn hit">Open Anyway</span>
+                <span class="btn">Done</span>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+  
+    <section class="after" aria-labelledby="after-title">
+      <h2 id="after-title">You're in. What happens next?</h2>
+      <ul>
+        <li><strong>Log in with your Patreon account.</strong> Hungarize opens Patreon's login page first, then a short welcome sets the app up for you.</li>
+        <li><strong>Tidy up if you like.</strong> You can delete Hungarize.dmg from your Downloads folder. The app stays in Applications.</li>
+        <li><strong>Updates come by themselves.</strong> When a new beta version is ready, Hungarize offers to install it. One click, and you're up to date.</li>
+        <li><strong>Tell us what you think.</strong> Use the Feedback button at the bottom of Hungarize's Home screen. Every note helps us make the app better.</li>
+      </ul>
+    </section>
+  </main>
+
+  <main class="os" id="windows" role="tabpanel" aria-labelledby="tab-windows" hidden>
+    <header class="hero">
+      <img class="icon" src="icon-windows.png" alt="The Hungarize app icon">
+      <span class="beta">Beta</span>
+      <h1>Install Hungarize on your Windows PC</h1>
+      <p class="lede">Thank you for testing Hungarize! Installing takes about two minutes. Follow the five steps below, and you'll be studying in no time.</p>
+      <a class="download" id="win-download" href="https://github.com/hungarize/hungarize-app/releases" rel="noopener">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download Hungarize</span>
+      </a>
+      <p class="meta" id="win-meta">Free for beta testers · about 110 MB · for Windows 11 and Windows 10</p>
+      <p class="alt" id="win-alt" hidden></p>
+      <p class="soon" id="win-soon" hidden>The Windows version is almost ready. Please check back in a few days: the download button will appear here.</p>
+    </header>
+
+    <section class="notes" aria-label="Before you start">
+      <div class="note">
+        <span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5 8 14l7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div>
+          <h2>You only do this once</h2>
+          <p>After the first time, Hungarize opens like any other app, from the Start menu or your desktop. New versions install themselves, so you never have to repeat these steps.</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 4 5v4.5c0 3.8 2.6 6.9 6 8 3.4-1.1 6-4.2 6-8V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <div>
+          <h2>Why Windows asks first</h2>
+          <p>Hungarize is still in beta and Windows doesn't know it yet, so it asks you to confirm that you trust it. That's the extra security step, and it's completely normal. No administrator password is needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-wrap" aria-labelledby="win-steps-title">
+      <div class="steps-head">
+        <h2 id="win-steps-title">Step by step</h2>
+        <p>The pictures show what you'll see on your PC. Click the orange-circled button in each one.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-text">
+            <span class="num">1</span>
+            <h3>Download the installer</h3>
+            <p>Click <strong>Download Hungarize</strong> at the top of this page. Your browser saves <strong>Hungarize-Windows-Setup.exe</strong> in your <strong>Downloads</strong> folder and shows it in its downloads list.</p>
+          </div>
+          <div class="picture win" aria-hidden="true">
+            <div class="flyout">
+              <div class="title">Downloads <span>···</span></div>
+              <div class="file">
+                <img src="icon-windows.png" alt="">
+                <div><b>Hungarize-Windows-Setup.exe</b><small>107 MB · Done</small><span class="link">Open file</span></div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="step-text">
+            <span class="num">2</span>
+            <h3>If your browser asks, keep the file</h3>
+            <p>Microsoft Edge may say the file <strong>isn't commonly downloaded</strong>. Click the <strong>···</strong> button next to it, then <strong>Keep</strong>. If Edge asks again, click <strong>Show more</strong>, then <strong>Keep anyway</strong>.</p>
+            <p class="tip">Chrome and Firefox usually don't ask. If yours didn't, go straight to step 3.</p>
+          </div>
+          <div class="picture win" aria-hidden="true">
+            <div class="flyout">
+              <div class="title">Downloads <span>···</span></div>
+              <div class="file">
+                <img src="icon-windows.png" alt="">
+                <div><b>Hungarize-Windows-Setup.exe</b><small>isn't commonly downloaded. Make sure you trust it before you open it.</small></div>
+                <span class="dots hit">···</span>
+              </div>
+              <div class="menu"><span>Delete</span><span class="hit">Keep</span><span>Report this file as safe</span></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="step-text">
+            <span class="num">3</span>
+            <h3>Open it, then click More info</h3>
+            <p>Click <strong>Open file</strong> in the downloads list (or double-click the file in your Downloads folder). The first time, a blue window says <strong>Windows protected your PC</strong>. That's expected for a beta app: click <strong>More info</strong>.</p>
+            <p class="tip">Don't click Don't run. Nothing is wrong with the app, Windows just needs your OK first.</p>
+          </div>
+          <div class="picture win" aria-hidden="true">
+            <div class="smart">
+              <b>Windows protected your PC</b>
+              <small>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.</small>
+              <span class="more hit">More info</span>
+              <div class="btns"><span class="sbtn">Don't run</span></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="step-text">
+            <span class="num">4</span>
+            <h3>Click Run anyway</h3>
+            <p>The window now shows the file's name and <strong>Unknown publisher</strong>, and a new button appears. Click <strong>Run anyway</strong>.</p>
+            <p class="tip">On a few new Windows 11 PCs, <strong>Smart App Control</strong> blocks beta apps completely and there's no Run anyway button. If that happens, please tell us on Patreon.</p>
+          </div>
+          <div class="picture win" aria-hidden="true">
+            <div class="smart">
+              <b>Windows protected your PC</b>
+              <small>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.</small>
+              <dl><dt>App:</dt><dd>Hungarize-Windows-Setup.exe</dd><dt>Publisher:</dt><dd>Unknown publisher</dd></dl>
+              <div class="btns"><span class="sbtn hit">Run anyway</span><span class="sbtn">Don't run</span></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="step-text">
+            <span class="num">5</span>
+            <h3>Hungarize installs itself and opens</h3>
+            <p>A small window shows the progress for a few seconds, then Hungarize opens. That's it! You'll find <strong>Hungarize</strong> in the Start menu and on your desktop.</p>
+          </div>
+          <div class="picture win" aria-hidden="true">
+            <div class="installing">
+              <img src="icon-windows.png" alt="">
+              <span class="bar"><i></i></span>
+              <small>Installing Hungarize…</small>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="after" aria-labelledby="win-after-title">
+      <h2 id="win-after-title">You're in. What happens next?</h2>
+      <ul>
+        <li><strong>Log in with your Patreon account.</strong> Hungarize opens Patreon's login page first, then a short welcome sets the app up for you.</li>
+        <li><strong>Tidy up if you like.</strong> You can delete Hungarize-Windows-Setup.exe from your Downloads folder. The app stays installed.</li>
+        <li><strong>Updates come by themselves.</strong> When a new beta version is ready, Hungarize offers to install it. One click, and you're up to date.</li>
+        <li><strong>Tell us what you think.</strong> Use the Feedback button at the bottom of Hungarize's Home screen. Every note helps us make the app better.</li>
+        <li><strong>Removing it</strong> works like any app: Settings › Apps › Installed apps › Hungarize › Uninstall.</li>
+      </ul>
+    </section>
+  </main>
+
+  <main class="phone" id="phone" hidden>
+    <div class="icons"><img src="icon.png" alt="Hungarize for Mac"><img src="icon-windows.png" alt="Hungarize for Windows"></div>
     <span class="beta">Beta</span>
-    <h1>Install Hungarize on your Mac</h1>
-    <p class="lede">Thank you for testing Hungarize! Installing takes about two minutes. Follow the five steps below, and you'll be studying in no time.</p>
-    <a class="download" href="https://github.com/hungarize/hungarize-app/releases/latest/download/Hungarize.dmg" rel="noopener">
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Download Hungarize
-    </a>
-    <p class="meta">Free for beta testers · about 8 MB · for Macs with macOS 13 Ventura or newer</p>
-  </header>
+    <h1>Hungarize is an app for your computer</h1>
+    <p class="lede">To download and install it, open this page on your Mac or Windows PC:</p>
+    <p class="url">hungarize.github.io/hungarize-app</p>
+    <button class="share" id="share" type="button">Copy link</button>
+    <p class="anyway">Just curious? <button type="button" id="show-anyway">See the install steps</button></p>
+  </main>
 
-  <section class="notes" aria-label="Before you start">
-    <div class="note">
-      <span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5 8 14l7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <div>
-        <h2>You only do this once</h2>
-        <p>After the first time, Hungarize opens like any other app. New versions install themselves, so you never have to repeat these steps.</p>
-      </div>
-    </div>
-    <div class="note">
-      <span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 4 5v4.5c0 3.8 2.6 6.9 6 8 3.4-1.1 6-4.2 6-8V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-      <div>
-        <h2>Why macOS asks first</h2>
-        <p>Hungarize is still in beta, so Apple hasn't reviewed it yet. Until then, macOS asks you to confirm that you trust it. That's the extra security step, and it's completely normal.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="steps-wrap" aria-labelledby="steps-title">
-    <div class="steps-head">
-      <h2 id="steps-title">Step by step</h2>
-      <p>The pictures show what you'll see on your Mac. Click the orange-circled button in each one.</p>
-    </div>
-    <ol class="steps">
-      <li class="step">
-        <div class="step-text">
-          <span class="num">1</span>
-          <h3>Download and open the file</h3>
-          <p>Click <strong>Download Hungarize</strong> at the top of this page. When it's done, open <strong>Hungarize.dmg</strong> from your <strong>Downloads</strong> folder (double-click it). A small Hungarize window opens.</p>
-        </div>
-        <div class="picture mac" aria-hidden="true">
-          <div class="window">
-            <div class="bar"><i></i><i></i><i></i><em>Downloads</em></div>
-            <div class="drag" style="justify-content:center">
-              <figure><img src="icon.png" alt=""><span>Hungarize.dmg</span></figure>
-            </div>
-          </div>
-        </div>
-      </li>
-
-      <li class="step">
-        <div class="step-text">
-          <span class="num">2</span>
-          <h3>Drag Hungarize into Applications</h3>
-          <p>In that window, drag the <strong>Hungarize</strong> icon onto the <strong>Applications</strong> folder, just like the arrow shows. That copies the app to your Mac.</p>
-        </div>
-        <div class="picture mac" aria-hidden="true">
-          <div class="window">
-            <div class="bar"><i></i><i></i><i></i></div>
-            <div class="drag">
-              <figure><img src="icon.png" alt=""><span>Hungarize</span></figure>
-              <span class="arrow"></span>
-              <figure><span class="folder"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Applications</span></figure>
-            </div>
-          </div>
-        </div>
-      </li>
-
-      <li class="step">
-        <div class="step-text">
-          <span class="num">3</span>
-          <h3>Open Hungarize, then click Done</h3>
-          <p>Open your <strong>Applications</strong> folder and double-click <strong>Hungarize</strong>. The first time, macOS says it couldn't check the app. That's expected for a beta app: click <strong>Done</strong> and go on to step 4.</p>
-          <p class="tip">Don't click Move to Bin. Nothing is wrong with the app, macOS just needs your OK first.</p>
-        </div>
-        <div class="picture mac" aria-hidden="true">
-          <div class="dialog">
-            <div class="warn"><img src="icon.png" alt=""><span>⚠️</span></div>
-            <b>“Hungarize” Not Opened</b>
-            <small>Apple could not verify “Hungarize” is free of malware that may harm your Mac or compromise your privacy.</small>
-            <div class="btns row">
-              <span class="btn hit">Done</span>
-              <span class="btn blue">Move to Bin</span>
-            </div>
-          </div>
-        </div>
-      </li>
-
-      <li class="step">
-        <div class="step-text">
-          <span class="num">4</span>
-          <h3>Allow it in System Settings</h3>
-          <p>Open <strong>System Settings</strong> (click the Apple logo in the top-left corner of your screen), click <strong>Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>. Next to “Hungarize was blocked”, click <strong>Open Anyway</strong>, then enter your Mac's password (or use Touch ID).</p>
-          <p class="tip">Shortcut: the Hungarize window from step 1 has an <strong>Open Settings</strong> icon. Double-click it to go straight there.</p>
-        </div>
-        <div class="picture mac" aria-hidden="true">
-          <div class="settings">
-            <span class="path">System Settings › Privacy &amp; Security</span>
-            <b>Security</b>
-            <div class="row">
-              <small>“Hungarize” was blocked to protect your Mac.</small>
-              <span class="btn hit">Open Anyway</span>
-            </div>
-            <div class="password">Password <span>••••••••</span></div>
-          </div>
-        </div>
-      </li>
-
-      <li class="step">
-        <div class="step-text">
-          <span class="num">5</span>
-          <h3>Confirm one last time</h3>
-          <p>macOS asks once more whether to open Hungarize. Click <strong>Open Anyway</strong>. That's it! Hungarize opens, and from now on it starts like any other app.</p>
-        </div>
-        <div class="picture mac" aria-hidden="true">
-          <div class="dialog">
-            <div class="warn"><img src="icon.png" alt=""><span>⚠️</span></div>
-            <b>Open “Hungarize”?</b>
-            <div class="btns">
-              <span class="btn blue">Move to Bin</span>
-              <span class="btn hit">Open Anyway</span>
-              <span class="btn">Done</span>
-            </div>
-          </div>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="after" aria-labelledby="after-title">
-    <h2 id="after-title">You're in. What happens next?</h2>
-    <ul>
-      <li><strong>Log in with your Patreon account.</strong> Hungarize opens Patreon's login page first, then a short welcome sets the app up for you.</li>
-      <li><strong>Tidy up if you like.</strong> You can delete Hungarize.dmg from your Downloads folder. The app stays in Applications.</li>
-      <li><strong>Updates come by themselves.</strong> When a new beta version is ready, Hungarize offers to install it. One click, and you're up to date.</li>
-      <li><strong>Tell us what you think.</strong> Use the Feedback button at the bottom of Hungarize's Home screen. Every note helps us make the app better.</li>
-    </ul>
-  </section>
-
-  <p class="foot">Hungarize · a companion app for the Daily Dose of Hungarian on Patreon</p>
+  <p class="foot">Hungarize · a companion app for the Daily Dose of Hungarian on Patreon · <a href="privacy.html">Privacy</a></p>
 </div>
+<script>
+(() => {
+  const PAGE = "https://hungarize.github.io/hungarize-app/";
+  const REPO = "hungarize/hungarize-app";
+  const ICONS = { mac: "icon.png", windows: "icon-windows.png" };
+  const $ = (id) => document.getElementById(id);
+  const tabs = { mac: $("tab-mac"), windows: $("tab-windows") };
+  const panels = { mac: $("mac"), windows: $("windows") };
+
+  // Which computer is this? Phones and tablets get the "open this on your computer" screen.
+  const ua = navigator.userAgent;
+  const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  const isPhone = /Android|iPhone|iPod|iPad|Mobile|Silk|Kindle|webOS|BlackBerry|Opera Mini/i.test(ua)
+    || (navigator.userAgentData && navigator.userAgentData.mobile)
+    || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1); // iPads say "Mac"
+  const detected = /Win/i.test(platform) || /Windows/i.test(ua) ? "windows" : "mac";
+
+  function show(os, push) {
+    for (const k of Object.keys(panels)) {
+      panels[k].hidden = k !== os;
+      tabs[k].setAttribute("aria-selected", String(k === os));
+      tabs[k].tabIndex = k === os ? 0 : -1;
+    }
+    document.querySelector('link[rel="icon"]').href = ICONS[os];
+    if (push) history.replaceState(null, "", "#" + os);
+  }
+  function showSteps(os) {
+    $("phone").hidden = true;
+    $("switch").hidden = false;
+    show(os, false);
+  }
+
+  for (const k of Object.keys(tabs)) tabs[k].addEventListener("click", () => show(k, true));
+  $("switch-buttons").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const next = tabs.mac.getAttribute("aria-selected") === "true" ? "windows" : "mac";
+    show(next, true); tabs[next].focus(); e.preventDefault();
+  });
+
+  const fromLink = location.hash === "#windows" ? "windows" : location.hash === "#mac" ? "mac" : null;
+  if (isPhone) {
+    $("switch").hidden = true;
+    for (const k of Object.keys(panels)) panels[k].hidden = true;
+    $("phone").hidden = false;
+  } else {
+    showSteps(fromLink || detected);
+  }
+  $("show-anyway").addEventListener("click", () => showSteps(fromLink || (/Android/i.test(ua) ? "windows" : "mac")));
+  $("share").addEventListener("click", async () => {
+    const b = $("share");
+    try { await navigator.clipboard.writeText(PAGE); }
+    catch (e) { // older browsers: copy through a hidden text box
+      const t = document.createElement("textarea");
+      t.value = PAGE; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+    }
+    b.textContent = "Link copied";
+    setTimeout(() => { b.textContent = "Copy link"; }, 2500);
+  });
+
+  // Windows download: the newest "win-v…" release on GitHub (they're never marked "latest", that's the Mac's).
+  const button = $("win-download");
+  const mb = (bytes) => Math.round(bytes / 1048576);
+  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(async (releases) => {
+      const rel = releases.find((r) => !r.draft && !r.prerelease && /^win-v/.test(r.tag_name));
+      const find = (name) => rel && rel.assets.find((a) => a.name === name);
+      const x64 = find("Hungarize-Windows-Setup.exe"), arm = find("Hungarize-Windows-ARM64-Setup.exe");
+      if (!x64 && !arm) {
+        button.setAttribute("aria-disabled", "true");
+        button.removeAttribute("href");
+        button.querySelector("span").textContent = "Coming soon";
+        $("win-meta").hidden = true;
+        $("win-soon").hidden = false;
+        return;
+      }
+      let isArm = false;
+      try {
+        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+          isArm = (await navigator.userAgentData.getHighEntropyValues(["architecture"])).architecture === "arm";
+      } catch (e) { /* not told: Intel/AMD, by far the most common */ }
+      const main = (isArm && arm) || x64 || arm, other = main === x64 ? arm : x64;
+      const version = rel.tag_name.replace(/^win-v/, "");
+      button.href = main.browser_download_url;
+      $("win-meta").textContent = `Free for beta testers · version ${version} · about ${mb(main.size)} MB · for Windows 11 and Windows 10`;
+      if (other) {
+        const alt = $("win-alt");
+        alt.innerHTML = other === arm
+          ? 'Have a Snapdragon (ARM) PC? <a href="#">Download this version instead</a>'
+          : 'Not a Snapdragon PC? <a href="#">Download the standard version</a>';
+        alt.querySelector("a").href = other.browser_download_url;
+        alt.hidden = false;
+      }
+    })
+    .catch(() => { /* GitHub didn't answer: the button opens the releases page */ });
+})();
+</script>
 </body>
 </html>
