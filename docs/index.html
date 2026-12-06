@@ -208,7 +208,7 @@ ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
 
 /* On a phone: Hungarize is a computer app */
 .phone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding-top: 64px; }
-.phone .laptop { width: 180px; height: auto; color: var(--ink); filter: drop-shadow(0 8px 18px rgba(43, 58, 65, 0.14)); }
+.phone .laptop { width: 180px; height: auto; color: var(--ink); }
 .phone h1 { font-size: clamp(26px, 7vw, 36px); font-weight: 600; }
 .phone .url { font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; overflow-wrap: anywhere; }
 .phone .share { appearance: none; border: 0; cursor: pointer; font: 600 17px/1 var(--font-body); background: var(--accent); color: var(--on-accent);
@@ -523,11 +523,14 @@ ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
   </main>
 
   <main class="phone" id="phone" hidden>
-    <svg class="laptop" viewBox="0 0 180 120" role="img" aria-label="A laptop showing the Hungarize app">
-      <rect x="32" y="8" width="116" height="80" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="4"/>
-      <image href="icon-windows.png" x="66" y="22" width="48" height="48"/>
-      <path d="M12 94h156l-6 12a8 8 0 0 1-7.2 4.5H25.2A8 8 0 0 1 18 106z" fill="var(--surface)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M76 94v2.5a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V94" fill="none" stroke="currentColor" stroke-width="3"/>
+    <svg class="laptop" viewBox="0 0 180 110" role="img" aria-label="A laptop showing the Hungarize app">
+      <g fill="none" stroke="currentColor" stroke-linejoin="round">
+        <rect x="28" y="6" width="124" height="82" rx="8" stroke-width="5"/>
+        <circle cx="90" cy="13" r="2.5" stroke-width="2.5"/>
+        <rect x="8" y="90" width="164" height="13" rx="6.5" stroke-width="5"/>
+        <rect x="72" y="93" width="36" height="6" rx="2" stroke-width="3"/>
+      </g>
+      <image href="icon-windows.png" x="64" y="23" width="52" height="52"/>
     </svg>
     <span class="beta">Beta</span>
     <h1>Hungarize is an app for your computer</h1>
