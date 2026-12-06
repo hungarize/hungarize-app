@@ -208,8 +208,7 @@ ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
 
 /* On a phone: Hungarize is a computer app */
 .phone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding-top: 64px; }
-.phone .icons { display: flex; gap: 14px; align-items: center; }
-.phone .icons img { width: 76px; height: 76px; filter: drop-shadow(0 8px 18px rgba(43, 58, 65, 0.18)); }
+.phone .laptop { width: 180px; height: auto; color: var(--ink); filter: drop-shadow(0 8px 18px rgba(43, 58, 65, 0.14)); }
 .phone h1 { font-size: clamp(26px, 7vw, 36px); font-weight: 600; }
 .phone .url { font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; overflow-wrap: anywhere; }
 .phone .share { appearance: none; border: 0; cursor: pointer; font: 600 17px/1 var(--font-body); background: var(--accent); color: var(--on-accent);
@@ -524,7 +523,12 @@ ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
   </main>
 
   <main class="phone" id="phone" hidden>
-    <div class="icons"><img src="icon.png" alt="Hungarize for Mac"><img src="icon-windows.png" alt="Hungarize for Windows"></div>
+    <svg class="laptop" viewBox="0 0 180 120" role="img" aria-label="A laptop showing the Hungarize app">
+      <rect x="32" y="8" width="116" height="80" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="4"/>
+      <image href="icon-windows.png" x="66" y="22" width="48" height="48"/>
+      <path d="M12 94h156l-6 12a8 8 0 0 1-7.2 4.5H25.2A8 8 0 0 1 18 106z" fill="var(--surface)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M76 94v2.5a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V94" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg>
     <span class="beta">Beta</span>
     <h1>Hungarize is an app for your computer</h1>
     <p class="lede">To download and install it, open this page on your Mac or Windows PC:</p>
