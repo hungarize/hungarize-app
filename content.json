@@ -20,6 +20,15 @@
                 "hu": "Ma van a hónap utolsó csütörtökje. Ez azt jelenti, hogy {time}-kor ({zone}) Zoom találkozó!" },
       "joinLink": "https://zoom.us/j/92265660987?pwd=ZWswL0ZqbGd2U0NnR21wVzZvN05yUT09", "joinOpen": "browser" }
   ],
+  "popups": [
+    { "id": "popup-2026-12-13", "from": "2026-12-13", "until": "2026-12-16",
+      "title": { "en": "Do you have any new ideas for the app?",
+                 "hu": "Vannak új ötleteid az alkalmazáshoz?" },
+      "text": { "en": "We are working hard to improve the app exeperience for everyone and your feedback matters. Tell us what we should build into the next release!",
+                "hu": "Keményen dolgozunk azon, hogy mindenki számára jobbá tegyük az alkalmazásélményt, és a visszajelzésed sokat számít. Mondd el, mit építsünk be a következő verzióba!" },
+      "button": { "en": "Feedback", "hu": "Visszajelzés" },
+      "link": "https://hungarize.notion.site/718de520059d4f04b3b1b499207097e5?pvs=105", "linkOpen": "browser" }
+  ],
   "tips": [
     { "id": "repeat-out-loud",
       "title": { "en": "Repeat out loud", "hu": "Ismételj hangosan!" },
