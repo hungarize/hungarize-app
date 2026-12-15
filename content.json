@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "news": [
     { "id": "news-2026-11-25", "from": "2026-12-13", "until": "2026-12-14",
       "title": { "en": "How is the app so far?", "hu": "Milyennek találod az appot?" },
@@ -88,7 +88,7 @@
       "text": { "en": "Families celebrate with ham, eggs and horseradish, and children look for chocolate eggs.",
                 "hu": "Sonkával, tojással és tormával ünneplünk, a gyerekek pedig csokitojást keresnek." },
       "greeting": { "big": "Kellemes húsvéti ünnepeket!", "meaning": "Happy Easter!",
-                    "small": { "en": "Happy holidays from Hungarize", "hu": "Szép ünnepet kíván a Hungarize" } } },
+                    "small": { "en": "Happy holidays from Hungarize", "hu": "Boldog ünnepeket kíván a Hungarize" } } },
     { "date": "easter+1", "art": "easter-egg",
       "kind": { "en": "Tradition", "hu": "Hagyomány" }, "title": { "en": "Easter Monday", "hu": "Húsvéthétfő" },
       "text": { "en": "Locsolás: boys and men recite a short poem and sprinkle girls and women with perfume.",
@@ -163,7 +163,7 @@
       "kind": { "en": "Tradition", "hu": "Hagyomány" }, "title": { "en": "New Year's Eve", "hu": "Szilveszter" },
       "text": { "en": "Parties and fireworks, and at midnight Hungarians sing the national anthem.",
                 "hu": "Buli és tűzijáték, éjfélkor pedig elénekeljük a Himnuszt." },
-      "greeting": { "big": "BÚÉK!", "meaning": "Happy New Year! (short for Boldog Új Évet)",
+      "greeting": { "big": "BÚÉK!", "meaning": "Happy New Year!",
                     "small": { "en": "See you next year!", "hu": "Jövőre ugyanitt!" } } }
   ]
 }
